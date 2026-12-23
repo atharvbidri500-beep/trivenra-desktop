@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trivenra</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center;
+    background: #04080A; color: #F4F7F5;
+    font-family: -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+    text-align: center; padding: 24px;
+  }
+  .card { max-width: 420px; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 10px; }
+  p { color: #9DB3AA; line-height: 1.55; margin-bottom: 24px; }
+  button {
+    background: #2FBF9B; color: #03211A; border: 0; cursor: pointer;
+    font-size: 15px; font-weight: 700; padding: 12px 28px; border-radius: 999px;
+  }
+  button:hover { background: #45D6B0; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #2FBF9B;
+    margin: 0 auto 22px; animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .35; transform: scale(.85);} 50% { opacity: 1; transform: scale(1.15);} }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="dot"></div>
+    <h1>Just a minute…</h1>
+    <p>Trivenra is waking up. This page retries on its own — or tap below to try again now.</p>
+    <button onclick="location.href='https://trivenra.nx.kg'">Try again</button>
+  </div>
+<script>
+  // Auto-retry: poll the live app and jump in as soon as it answers.
+  setInterval(function () {
+    fetch('https://trivenra.nx.kg/health', { mode: 'no-cors' })
+      .then(function () { location.href = 'https://trivenra.nx.kg'; })
+      .catch(function () {});
+  }, 5000);
+</script>
+</body>
+</html>

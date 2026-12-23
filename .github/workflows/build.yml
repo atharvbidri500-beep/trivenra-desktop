@@ -1,0 +1,69 @@
+name: Build Trivenra Desktop
+
+# Builds Windows (.exe NSIS), macOS (.dmg) and Linux (AppImage) installers.
+# Triggers: push a version tag (v1.0.1) or run manually from the Actions tab.
+# Free on GitHub-hosted runners for public repos; no signing certificates,
+# so installers are unsigned (OS shows a first-run warning — see README).
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # needed to attach installers to a GitHub Release on tags
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+            artifact: Trivenra-Windows
+            files: dist/*.exe
+          - os: macos-latest
+            platform: mac
+            artifact: Trivenra-macOS
+            files: dist/*.dmg
+          - os: ubuntu-latest
+            platform: linux
+            artifact: Trivenra-Linux
+            files: dist/*.AppImage
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build installer
+        run: npx electron-builder --${{ matrix.platform }} --publish never
+        env:
+          # Unsigned builds: never look for signing identities/certificates.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.files }}
+          fail_on_unmatched_files: true
