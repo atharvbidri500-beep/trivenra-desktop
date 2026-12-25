@@ -5,7 +5,7 @@
 const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
 const path = require('path');
 
-const APP_URL = process.env.TRIVENRA_URL || 'https://trivenra.nx.kg';
+const APP_URL = process.env.TRIVENRA_URL || 'https://flowra.nx.kg';
 const APP_ORIGIN = new URL(APP_URL).origin;
 
 let mainWindow = null;
@@ -31,7 +31,7 @@ function createWindow() {
     height: 800,
     minWidth: 420,
     minHeight: 600,
-    title: 'Trivenra',
+    title: 'Flowra',
     backgroundColor: '#04080A', // matches app dark theme canvas — no white flash
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
     autoHideMenuBar: true,
