@@ -1,1 +1,72 @@
-{"author":"Trivenra","build":{"appId":"com.trivenra.app","copyright":"Copyright © Trivenra","directories":{"buildResources":"build","output":"dist"},"dmg":{"title":"Trivenra ${version}"},"files":["src/**/*","package.json"],"linux":{"artifactName":"Trivenra-${version}.${ext}","category":"AudioVideo;Entertainment","synopsis":"Trending. Regional. Viral. One shuffled feed.","target":[{"arch":["x64"],"target":"AppImage"}]},"mac":{"artifactName":"Trivenra-${version}-${arch}.${ext}","category":"public.app-category.entertainment","gatekeeperAssess":false,"hardenedRuntime":false,"identity":null,"target":[{"arch":["x64","arm64"],"target":"dmg"}]},"nsis":{"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true,"oneClick":false,"shortcutName":"Trivenra"},"productName":"Trivenra","win":{"artifactName":"Trivenra-Setup-${version}.${ext}","target":[{"arch":["x64"],"target":"nsis"}]}},"description":"Trivenra — Trending. Regional. Viral. One shuffled feed for desktop.","devDependencies":{"electron":"^33.2.0","electron-builder":"^24.13.3"},"license":"UNLICENSED","main":"src/main.js","name":"trivenra-desktop","productName":"Trivenra","scripts":{"dist":"electron-builder","dist:linux":"electron-builder --linux","dist:mac":"electron-builder --mac","dist:win":"electron-builder --win","start":"electron ."},"version":"1.0.1"}
+{
+  "name": "flowra-desktop",
+  "productName": "Flowra",
+  "version": "1.0.0",
+  "description": "Flowra — AI-powered learning, on your desktop.",
+  "author": "Flowra",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg zip",
+    "build:win": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.flowra.app",
+    "productName": "Flowra",
+    "copyright": "Copyright © Flowra",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "artifactName": "Flowra-${version}-${arch}.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "identity": null
+    },
+    "dmg": {
+      "title": "Flowra ${version}"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Flowra-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "linux": {
+      "category": "Education",
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "Flowra-${version}-${arch}.${ext}"
+    }
+  }
+}
