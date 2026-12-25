@@ -1,0 +1,82 @@
+name: Build Flowra Desktop
+
+# Builds Windows (.exe NSIS), macOS (.dmg x64 + arm64) and Linux (AppImage).
+# Run manually from the Actions tab, or push a version tag (v1.0.1) to also
+# attach the installers to a GitHub Release.
+# Free on GitHub-hosted runners for public repos. No signing certificates:
+# installers are unsigned (OS shows a first-run warning — see README).
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # needed to attach installers to a GitHub Release on tags
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+            artifact: Flowra-Windows
+            files: dist/*.exe
+          - os: macos-latest
+            platform: mac
+            artifact: Flowra-macOS
+            files: dist/*.dmg
+          - os: ubuntu-latest
+            platform: linux
+            artifact: Flowra-Linux
+            files: dist/*.AppImage
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build installer (unsigned)
+        run: npx electron-builder --${{ matrix.platform }} --publish never
+        env:
+          # Never look for signing identities/certificates (free, unsigned).
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  release:
+    # Tags only: one job publishes all three installers to the Release,
+    # so the matrix jobs never race to create it.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all installers
+        uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+
+      - name: Attach to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installers/*
+          fail_on_unmatched_files: true
