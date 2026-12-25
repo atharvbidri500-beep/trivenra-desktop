@@ -9,7 +9,7 @@
     "start": "electron .",
     "build:mac": "electron-builder --mac dmg zip",
     "build:win": "electron-builder --win nsis",
-    "build:linux": "electron-builder --linux AppImage deb"
+    "build:linux": "electron-builder --linux AppImage"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -63,8 +63,7 @@
       "category": "Education",
       "icon": "build/icon.png",
       "target": [
-        "AppImage",
-        "deb"
+        "AppImage"
       ],
       "artifactName": "Flowra-${version}-${arch}.${ext}"
     }
