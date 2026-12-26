@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Trivenra</title>
+<title>Flowra</title>
 <style>
   * { box-sizing: border-box; margin: 0; }
   body {
@@ -30,14 +30,14 @@
   <div class="card">
     <div class="dot"></div>
     <h1>Just a minute…</h1>
-    <p>Trivenra is waking up. This page retries on its own — or tap below to try again now.</p>
-    <button onclick="location.href='https://trivenra.nx.kg'">Try again</button>
+    <p>Flowra is waking up. This page retries on its own — or tap below to try again now.</p>
+    <button onclick="location.href='https://flowra.nx.kg'">Try again</button>
   </div>
 <script>
   // Auto-retry: poll the live app and jump in as soon as it answers.
   setInterval(function () {
-    fetch('https://trivenra.nx.kg/health', { mode: 'no-cors' })
-      .then(function () { location.href = 'https://trivenra.nx.kg'; })
+    fetch('https://flowra.nx.kg/health', { mode: 'no-cors' })
+      .then(function () { location.href = 'https://flowra.nx.kg'; })
       .catch(function () {});
   }, 5000);
 </script>

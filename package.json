@@ -1,71 +1,102 @@
 {
-  "name": "flowra-desktop",
-  "productName": "Flowra",
-  "version": "1.0.0",
-  "description": "Flowra — AI-powered learning, on your desktop.",
-  "author": "Flowra",
-  "main": "src/main.js",
-  "scripts": {
-    "start": "electron .",
-    "build:mac": "electron-builder --mac dmg zip",
-    "build:win": "electron-builder --win nsis",
-    "build:linux": "electron-builder --linux AppImage"
-  },
-  "devDependencies": {
-    "electron": "^35.0.0",
-    "electron-builder": "^26.0.0"
+  "author": {
+    "name": "Flowra",
+    "email": "atharvbidri500-beep@users.noreply.github.com"
   },
   "build": {
     "appId": "com.flowra.app",
-    "productName": "Flowra",
-    "copyright": "Copyright © Flowra",
+    "copyright": "Copyright \u00a9 Flowra",
     "directories": {
       "buildResources": "build",
       "output": "dist"
+    },
+    "dmg": {
+      "sign": false,
+      "title": "Flowra ${version}"
     },
     "files": [
       "src/**/*",
       "package.json"
     ],
-    "mac": {
-      "category": "public.app-category.education",
-      "icon": "build/icon.icns",
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "artifactName": "Flowra-${version}-${arch}.${ext}",
-      "hardenedRuntime": false,
-      "gatekeeperAssess": false,
-      "identity": null
-    },
-    "dmg": {
-      "title": "Flowra ${version}"
-    },
-    "win": {
-      "icon": "build/icon.ico",
+    "linux": {
+      "artifactName": "Flowra.${ext}",
+      "category": "AudioVideo;Entertainment",
+      "executableName": "flowra",
+      "icon": "build/icon.png",
+      "synopsis": "Trending. Regional. Viral. One shuffled feed.",
       "target": [
         {
-          "target": "nsis",
           "arch": [
             "x64"
-          ]
+          ],
+          "target": "AppImage"
+        },
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "deb"
         }
       ],
-      "artifactName": "Flowra-Setup-${version}.${ext}"
+      "maintainer": "Flowra <atharvbidri500-beep@users.noreply.github.com>"
+    },
+    "mac": {
+      "artifactName": "Flowra-mac-${arch}.${ext}",
+      "category": "public.app-category.entertainment",
+      "gatekeeperAssess": false,
+      "hardenedRuntime": false,
+      "icon": "build/icon.png",
+      "identity": null,
+      "notarize": false,
+      "target": [
+        {
+          "arch": [
+            "x64",
+            "arm64"
+          ],
+          "target": "dmg"
+        }
+      ]
     },
     "nsis": {
-      "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "perMachine": false
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "oneClick": false,
+      "perMachine": false,
+      "shortcutName": "Flowra"
     },
-    "linux": {
-      "category": "Education",
+    "productName": "Flowra",
+    "win": {
+      "artifactName": "Flowra-Setup.${ext}",
       "icon": "build/icon.png",
+      "requestedExecutionLevel": "asInvoker",
       "target": [
-        "AppImage"
-      ],
-      "artifactName": "Flowra-${version}-${arch}.${ext}"
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        }
+      ]
     }
-  }
+  },
+  "description": "Flowra \u2014 Trending. Regional. Viral. One shuffled feed for desktop.",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "name": "flowra-desktop",
+  "productName": "Flowra",
+  "scripts": {
+    "dist": "electron-builder --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "start": "electron ."
+  },
+  "version": "1.0.1"
 }

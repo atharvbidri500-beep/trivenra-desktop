@@ -1,11 +1,11 @@
-// Trivenra Desktop — thin Electron wrapper around the live web app.
-// The app itself lives at https://trivenra.nx.kg, so the desktop build
+// Flowra Desktop — thin Electron wrapper around the live web app.
+// The app itself lives at https://flowra.nx.kg, so the desktop build
 // always shows the latest version with no separate release needed for
 // content/engine changes.
 const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
 const path = require('path');
 
-const APP_URL = process.env.TRIVENRA_URL || 'https://flowra.nx.kg';
+const APP_URL = process.env.FLOWRA_URL || 'https://flowra.nx.kg/app';
 const APP_ORIGIN = new URL(APP_URL).origin;
 
 let mainWindow = null;
@@ -70,16 +70,16 @@ function createWindow() {
       label: 'Help',
       submenu: [
         {
-          label: 'Open Trivenra in Browser',
+          label: 'Open Flowra in Browser',
           click: () => shell.openExternal(APP_URL),
         },
         {
-          label: 'About Trivenra',
+          label: 'About Flowra',
           click: () =>
             dialog.showMessageBox(mainWindow, {
               type: 'info',
-              title: 'About Trivenra',
-              message: `Trivenra ${app.getVersion()}`,
+              title: 'About Flowra',
+              message: `Flowra ${app.getVersion()}`,
               detail:
                 'Trending. Regional. Viral. One feed, made for you.\n' +
                 'Free · No sign-up · No account connecting.',
@@ -136,7 +136,7 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.whenReady().then(() => {
-    app.setName('Trivenra');
+    app.setName('Flowra');
     createWindow();
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();
